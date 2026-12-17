@@ -18,7 +18,9 @@ jobs:
   lint:
     uses: ./.github/workflows/lint.yml
   tests:
-    runs-on: [authenticated, Linux]
+    runs-on:
+      group: sdk
+      labels: [authenticated, linux]
     steps:
       - name: ⬇️ Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,7 +31,7 @@ jobs:
         uses: outscale/.github/vault-frieza-clean@cc76c3e03f3c7a83a09914b1ed65b7fea5605fb8 # v1.5.1
         with:
           vault_role: outscale-osc-sdk-java
-          osc_account: oak
+          osc_account: loquat
       - name: 🧪 Run Tests
         uses: ./.github/actions/run-test
         env:
